@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script id="theme-init">(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paragraphes — French Learning Hub</title>
+<link rel="stylesheet" href="../css/styles.css?v=4">
+<link rel="stylesheet" href="../css/nav.css">
+<link rel="stylesheet" href="../css/translate.css">
+</head>
+<body>
+<script>window.NAV_BASE = '../'; window.NAV_ACTIVE = 'paragraphes';</script>
+<div id="site-nav"></div>
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <h1>Paragraphes</h1>
+    </div>
+    <div class="subtitle" id="subtitle">Lecture · un texte neuf à chaque fois</div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Longueur">
+        <button data-len="100" class="active">100 mots</button>
+        <button data-len="200">200 mots</button>
+        <button data-len="300">300 mots</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Type de texte">
+        <button data-genre="any" class="active">Au hasard</button>
+        <button data-genre="story">Histoire</button>
+        <button data-genre="presentation">Présentation</button>
+        <button data-genre="facts">Faits</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="shuffle-btn" id="shuffleBtn" aria-label="Mélanger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Mélanger
+      </button>
+    </div>
+    <div class="voice-warning" id="voiceWarning">La lecture vocale n'est pas prise en charge par ce navigateur.</div>
+  </header>
+  <main>
+    <div id="paragraph"></div>
+  </main>
+  <div class="foot-note">Chaque texte est construit à la volée : personnages, lieux, phrases et ordre changent à chaque fois, donc deux textes ne se ressemblent presque jamais. Choisis une longueur et un type, lis à voix haute (ou touche 🔊), touche « FR → EN » pour voir la traduction anglaise, puis « Mélanger » pour un nouveau paragraphe. Le nombre de mots est approximatif.</div>
+</div>
+<script src="../js/voice.js"></script>
+<script src="../js/clearable-input.js"></script>
+<script src="../js/nav.js?v=2"></script>
+<script src="../js/translate.js"></script>
+<script src="js/generator.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

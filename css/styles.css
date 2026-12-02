@@ -423,3 +423,16 @@
   .drill .practice-reveal .answer{margin-top:8px;}
   .drill.done .drill-option{cursor:default;}
   .drill.done .practice-reveal .reveal-btn{display:none;}
+
+  /* ---- Paragraphes (dynamic reading paragraphs) ---- */
+  .para-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;}
+  .para-meta{display:flex;align-items:center;gap:10px;}
+  .para-tag{position:static;display:inline-block;}
+  .para-count{font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:auto;}
+  .para-title{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:12px 0 0;}
+  .para-text{font-size:17px;line-height:1.85;margin:10px 0 0;}
+  .para-translate{
+    padding:6px 12px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;
+    color:var(--accent);font-weight:700;font-size:12px;font-family:'Work Sans',sans-serif;cursor:pointer;
+  }
+  .para-translate:active{transform:scale(0.94);}
