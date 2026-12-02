@@ -13,7 +13,6 @@
     { id: 'nombres-temps', path: 'nombres-temps/index.html', label: 'Nombres & Temps' },
     { id: 'etre-avoir', path: 'etre-avoir/index.html', label: 'Être & Avoir' },
     { id: 'questions', path: 'questions/index.html', label: 'Questions' },
-    { id: 'lecture', path: 'lecture/index.html', label: 'Lecture' },
     { id: 'paragraphes', path: 'paragraphes/index.html', label: 'Paragraphes' },
     { id: 'temps-verbaux', path: 'temps-verbaux/index.html', label: 'Temps Verbaux' },
     { id: 'conjugueur', path: 'conjugueur/index.html', label: 'Conjugueur' }

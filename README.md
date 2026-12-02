@@ -18,7 +18,6 @@ A small static site for working through a 16-module French curriculum (alphabet 
 /nombres-temps/          Module 9    — days, months, seasons, numbers
 /etre-avoir/              Module 10   — être & avoir + negation
 /questions/               Module 16   — interrogation
-/lecture/                 Bonus       — reading practice
 /paragraphes/             Bonus       — dynamic reading paragraphs (100/200/300 words), built on the fly
 /temps-verbaux/           Bonus       — verb tenses, starting with the passé composé
 /conjugueur/              Bonus       — full-tense conjugator: any verb, every mood/tense
