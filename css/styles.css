@@ -53,7 +53,13 @@
     font-family:'Work Sans',sans-serif;
     padding-bottom:48px;
   }
-  .wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+  /* Page width scales with the screen: phone column -> iPad -> desktop.
+     --wrap-max / --wrap-pad are shared with the nav bar (css/nav.css). */
+  :root{--wrap-max:640px;--wrap-pad:16px;}
+  @media (min-width:768px){ :root{--wrap-max:920px;--wrap-pad:28px;} }
+  @media (min-width:1100px){ :root{--wrap-max:1160px;--wrap-pad:36px;} }
+  @media (min-width:1600px){ :root{--wrap-max:1360px;--wrap-pad:44px;} }
+  .wrap{width:100%;max-width:var(--wrap-max);margin:0 auto;padding:0 var(--wrap-pad);}
   header{
     position:sticky;top:var(--nav-height, 53px);z-index:10;
     background:var(--paper);
@@ -408,3 +414,26 @@
     color:var(--accent);font-weight:700;font-size:12px;font-family:'Work Sans',sans-serif;cursor:pointer;
   }
   .para-translate:active{transform:scale(0.94);}
+
+  /* ---- Responsive: tablets, laptops, desktops ---- */
+  .tab-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+  @media (max-width:520px){ .tab-grid{grid-template-columns:1fr;} }
+  img,svg,video{max-width:100%;}
+  @media (min-width:768px){
+    #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start;}
+    #cards .card{margin-bottom:0;}
+    #quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;align-items:start;}
+    #quiz .drill{margin:0;}
+    .para-card{max-width:860px;margin:18px auto;padding:24px 28px;}
+    .para-title{font-size:24px;}
+    .para-text{font-size:19px;line-height:1.9;}
+    .hero h1{font-size:32px;}
+    .intro{font-size:14.5px;max-width:78ch;}
+  }
+  @media (min-width:1100px){
+    .para-text{font-size:20px;}
+    .tense-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+  }
+  /* wide tables scroll inside themselves instead of the page */
+  @media (max-width:640px){ table{display:block;overflow-x:auto;max-width:100%;} }
+  h1,h2,h3,p,.trap,.intro,.subtitle{overflow-wrap:anywhere;}
