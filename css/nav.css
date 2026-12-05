@@ -6,9 +6,9 @@
   border-bottom: 1px solid var(--line);
 }
 .nav-wrap {
-  max-width: 640px;
+  max-width: var(--wrap-max, 640px);
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 12px var(--wrap-pad, 16px);
   display: flex;
   align-items: center;
   gap: 10px;
