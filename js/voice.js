@@ -63,19 +63,40 @@ var Voice = (function () {
     return playbackRate;
   }
 
+  // Playback state: lets a page (e.g. a Stop button) know when audio starts/ends.
+  var playId = 0;
+  var stateListeners = [];
+  function notify(playing) {
+    stateListeners.forEach(function (fn) { fn(playing); });
+  }
+  function onPlayState(fn) { stateListeners.push(fn); }
+
   function speak(text, btn) {
     if (!isSupported()) return;
     window.speechSynthesis.cancel();
+    var id = ++playId;
     var utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'fr-FR';
     if (frVoice) utter.voice = frVoice;
     utter.rate = 0.92 * playbackRate;
-    if (btn) {
-      utter.onstart = function () { btn.classList.add('playing'); };
-      utter.onend = function () { btn.classList.remove('playing'); };
-      utter.onerror = function () { btn.classList.remove('playing'); };
-    }
+    // Only the newest utterance may report "ended", so a cancelled one
+    // finishing late cannot flip the state of the one that replaced it.
+    utter.onstart = function () { if (btn) btn.classList.add('playing'); notify(true); };
+    utter.onend = utter.onerror = function () {
+      if (btn) btn.classList.remove('playing');
+      if (id === playId) notify(false);
+    };
+    notify(true);
     window.speechSynthesis.speak(utter);
+  }
+
+  // Stops any audio that is playing and clears every "playing" highlight.
+  function stop() {
+    if (!isSupported()) return;
+    playId++;
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.playing').forEach(function (el) { el.classList.remove('playing'); });
+    notify(false);
   }
 
   function escapeHtml(s) {
@@ -156,6 +177,8 @@ var Voice = (function () {
     setRate: setRate,
     getRate: getRate,
     speak: speak,
+    stop: stop,
+    onPlayState: onPlayState,
     escapeHtml: escapeHtml,
     button: button,
     bindContainer: bindContainer,

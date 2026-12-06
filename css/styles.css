@@ -437,3 +437,14 @@
   /* wide tables scroll inside themselves instead of the page */
   @media (max-width:640px){ table{display:block;overflow-x:auto;max-width:100%;} }
   h1,h2,h3,p,.trap,.intro,.subtitle{overflow-wrap:anywhere;}
+
+  /* ---- Paragraphes audio buttons (play selection / stop) ---- */
+  .para-audio-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    border:1.5px solid var(--accent);background:transparent;color:var(--accent);
+    font-weight:700;font-size:12px;font-family:'Work Sans',sans-serif;cursor:pointer;
+  }
+  .para-audio-btn svg{width:13px;height:13px;}
+  .para-audio-btn:active:not(:disabled){transform:scale(0.94);}
+  .para-audio-btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1);}
+  .para-meta{flex-wrap:wrap;}
